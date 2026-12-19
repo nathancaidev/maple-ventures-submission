@@ -77,6 +77,8 @@ const notes: Note[] = [
 ]
 
 export const initialMeeting = {
+  cc: 'Priya (Dana’s assistant)',
+  questions,
   standalone: [] as Note['actions'],
   title: 'Lakeshore CU — Member Onboarding Pilot',
   day: 'Tuesday',

@@ -220,6 +220,26 @@ details:not([open]) summary svg:last-child {
   line-height: 1.8;
   color: #54565b;
 }
+.meetings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+.meetings select {
+  min-width: 0;
+  flex: 1;
+  margin-right: auto;
+  color: var(--muted);
+  font: inherit;
+  text-overflow: ellipsis;
+}
+.source p {
+  white-space: pre-wrap;
+}
+.subtitle + .avatar {
+  margin-left: auto;
+}
 .tracker {
   flex-wrap: wrap;
   gap: 10px;
@@ -428,7 +448,14 @@ li {
   main {
     padding-top: 24px;
   }
-  main > .heading:first-of-type {
+  .meetings select {
+    flex-basis: 100%;
+  }
+  .meetings button {
+    padding-inline: 9px;
+    font-size: 12px;
+  }
+  .meeting-title {
     flex-wrap: wrap;
     gap: 10px;
   }

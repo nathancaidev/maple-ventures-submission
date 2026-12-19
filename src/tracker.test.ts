@@ -5,6 +5,37 @@ import App from './App.vue'
 
 beforeEach(() => localStorage.clear())
 
+it('keeps duplicates independent and opens blank meetings without client-specific data', async () => {
+  const root = document.body.appendChild(document.createElement('div'))
+  const app = createApp(App)
+  app.mount(root)
+  await click('article input')
+  await click('.meetings button.outline')
+  await click('footer .primary')
+  expect(root.querySelector('h1')?.textContent).toContain('(copy)')
+  expect(root.querySelector('article .done')).not.toBeNull()
+  await click('article input')
+  await click('.meetings .primary')
+  await fill('form label:nth-child(1) input', 'New project')
+  await fill('form label:nth-child(2) input', 'Friday')
+  await fill('form label:nth-child(3) input', 'Nelson')
+  await click('footer .primary')
+  app.unmount()
+  const restored = createApp(App)
+  restored.mount(root)
+  expect(root.querySelector('h1')?.textContent).toBe('New project')
+  expect(root.querySelector('article, aside, .questions')).toBeNull()
+  const select = root.querySelector('select')!
+  expect(select.options).toHaveLength(3)
+  select.selectedIndex = 0
+  select.dispatchEvent(new Event('change'))
+  await nextTick()
+  expect(root.querySelector('article .done')).not.toBeNull()
+  expect(root.querySelector('aside')?.textContent).toContain('Priya')
+  restored.unmount()
+  root.remove()
+})
+
 it('adds standalone actions of the same type without creating notes or losing older data', async () => {
   localStorage.setItem(
     'maple:lakeshore-pilot:v1',
